@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Order Tracking - Dhanuka Medicals</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <img src="assets/logo.png" alt="Dhanuka Medicals Logo" class="logo" />
+    <h1>Order Tracking</h1>
+  </header>
+
+  <section class="tracking-section">
+    <input type="text" id="orderIdInput" placeholder="Enter your Order ID" />
+    <button id="trackBtn">Track Order</button>
+    <div id="orderStatus"></div>
+  </section>
+
+  <footer>
+    <p>Contact us: 9450886893 | 9839525840</p>
+    <p>Address: B9 Malav Bhavan 1st floor, Bhalotiya Market, Golghar, Gorakhpur</p>
+  </footer>
+
+  <script src="firebase-config.js"></script>
+  <script>
+    const db = firebase.firestore();
+    const orderIdInput = document.getElementById("orderIdInput");
+    const trackBtn = document.getElementById("trackBtn");
+    const orderStatus = document.getElementById("orderStatus");
+
+    trackBtn.addEventListener("click", async () => {
+      const orderId = orderIdInput.value.trim();
+      if (!orderId) {
+        orderStatus.textContent = "Please enter an Order ID.";
+        return;
+      }
+      try {
+        const doc = await db.collection("orders").doc(orderId).get();
+        if (!doc.exists) {
+          orderStatus.textContent = "Order not found.";
+          return;
+        }
+        const data = doc.data();
+        orderStatus.textContent = `Status: ${data.status}`;
+      } catch (error) {
+        orderStatus.textContent = "Error fetching order status.";
+        console.error(error);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dhanuka Medicals - Order Medicines Online</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="assets/favicon.ico" />
+</head>
+<body>
+  <header>
+    <img src="assets/logo.png" alt="Dhanuka Medicals Logo" class="logo" />
+    <h1>Dhanuka Medicals</h1>
+    <p class="tagline">Trusted Care, Delivered to Your Doorstep</p>
+  </header>
+
+  <section class="search-section">
+    <input type="text" id="searchInput" placeholder="Search medicines..." />
+  </section>
+
+  <section id="medicine-list" class="medicine-list"></section>
+
+  <section class="cart-section">
+    <h2>Your Cart</h2>
+    <div id="cartItems"></div>
+    <button id="checkoutBtn">Checkout (Cash on Delivery)</button>
+  </section>
+
+  <footer>
+    <p>Contact us: 9450886893 | 9839525840</p>
+    <p>Address: B9 Malav Bhavan 1st floor, Bhalotiya Market, Golghar, Gorakhpur</p>
+  </footer>
+
+  <script src="firebase-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

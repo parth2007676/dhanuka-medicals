@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard - Dhanuka Medicals</title>
+  <link rel="stylesheet" href="style-admin.css" />
+</head>
+<body>
+  <div class="dashboard-container">
+    <h1>Admin Dashboard</h1>
+    <button id="logoutBtn">Logout</button>
+
+    <section class="add-medicine">
+      <h2>Add Medicine</h2>
+      <form id="addMedicineForm">
+        <input type="text" id="medName" placeholder="Medicine Name" required />
+        <input type="number" id="medPrice" placeholder="Price (₹)" required />
+        <button type="submit">Add Medicine</button>
+      </form>
+    </section>
+
+    <section class="orders-section">
+      <h2>Orders</h2>
+      <div id="ordersList"></div>
+    </section>
+  </div>
+
+  <script src="../firebase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
